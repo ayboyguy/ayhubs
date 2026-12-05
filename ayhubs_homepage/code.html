@@ -125,6 +125,210 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     dialog::backdrop {
       background-color: rgba(5, 4, 8, 0.85);
     }
+    .hud-card {
+      perspective: 1000px;
+      --hud-spot-x: 50%;
+      --hud-spot-y: 50%;
+      --hud-tilt-x: 0deg;
+      --hud-tilt-y: 0deg;
+      --hud-accent: #7c3aed;
+      --hud-glow: #a78bfa;
+      transform: rotateX(var(--hud-tilt-x)) rotateY(var(--hud-tilt-y));
+      transition: transform 180ms ease-out;
+      will-change: transform;
+    }
+    .hud-shell {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: #13131f;
+      background-image: radial-gradient(360px circle at var(--hud-spot-x) var(--hud-spot-y), rgba(124, 58, 237, 0.22), transparent 72%);
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.12), 0 22px 70px rgba(0, 0, 0, 0.28);
+      transition: box-shadow 220ms ease, background-position 120ms linear;
+    }
+    .hud-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.14), transparent 60%), #0d0d14;
+    }
+    .hud-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .hud-image {
+      position: relative;
+      z-index: 1;
+      width: 72%;
+      height: 72%;
+      object-fit: contain;
+      padding: 1.25rem;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.38));
+      pointer-events: none;
+    }
+    .hud-readout {
+      position: absolute;
+      z-index: 2;
+      top: 1rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #c4b5fd;
+      font: 10px/1.4 "Space Mono", monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(167, 139, 250, 0.75);
+      pointer-events: none;
+    }
+    .hud-readout span:last-child {
+      color: #86efac;
+    }
+    .hud-scanline {
+      position: absolute;
+      z-index: 3;
+      top: -20%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent, #a78bfa, #67e8f9, transparent);
+      box-shadow: 0 0 16px #a78bfa;
+      pointer-events: none;
+    }
+    .hud-card.is-scanning .hud-scanline {
+      animation: hud-scan 1.15s ease-in-out;
+    }
+    .hud-card.is-pulsing .hud-shell {
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.5), 0 0 36px rgba(124, 58, 237, 0.28);
+    }
+    @keyframes hud-scan {
+      0% { top: -5%; opacity: 0; }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.9; }
+      100% { top: 105%; opacity: 0; }
+    }
+    .hud-console {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-top: 1px solid rgba(167, 139, 250, 0.2);
+      background: linear-gradient(120deg, rgba(19, 19, 31, 0.98), rgba(13, 13, 20, 0.98));
+    }
+    .hud-console-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .hud-status {
+      min-height: 1.25rem;
+      margin: 0;
+      overflow: hidden;
+      color: #a78bfa;
+      font: 10px/1.5 "Space Mono", monospace;
+      letter-spacing: 0.04em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hud-terminal {
+      display: grid;
+      gap: 0.55rem;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      border-radius: 6px;
+      background: rgba(5, 5, 12, 0.72);
+    }
+    .hud-terminal-output {
+      display: grid;
+      gap: 0.2rem;
+      max-height: 5.2rem;
+      overflow-y: auto;
+      color: #a6a1b3;
+      font: 10px/1.5 "Space Mono", monospace;
+      scrollbar-color: #7c3aed transparent;
+      scrollbar-width: thin;
+    }
+    .hud-terminal-output p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .hud-terminal-form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #a78bfa;
+      font: 10px/1.5 "Space Mono", monospace;
+    }
+    .hud-terminal-form label {
+      flex: 0 0 auto;
+    }
+    .hud-terminal-input {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      color: #f5f3fa;
+      background: transparent;
+      font: inherit;
+    }
+    .hud-terminal-input::placeholder {
+      color: #6f6a7c;
+    }
+    .hacker-mode {
+      --hack-accent: #22d3ee;
+      --hack-glow: #4ade80;
+    }
+    .hacker-mode .hud-card {
+      --hud-accent: var(--hack-accent);
+      --hud-glow: var(--hack-glow);
+    }
+    .hacker-mode .hud-shell,
+    .hacker-mode .hud-terminal {
+      border-color: rgba(34, 211, 238, 0.5);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.16);
+    }
+    .hacker-mode .hud-status,
+    .hacker-mode .hud-terminal-form,
+    .hacker-mode .hud-readout {
+      color: var(--hack-accent);
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+    }
+    .hacker-mode .hud-readout span:last-child {
+      color: var(--hack-glow);
+    }
+    .hacker-mode .text-primary,
+    .hacker-mode .text-secondary,
+    .hacker-mode .text-brand-violet {
+      color: var(--hack-accent) !important;
+    }
+    .hacker-mode .bg-primary,
+    .hacker-mode .bg-primary-container {
+      background-color: var(--hack-accent) !important;
+    }
+    .hacker-mode .border-brand-violet,
+    .hacker-mode .border-primary {
+      border-color: var(--hack-accent) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hud-card {
+        transition: none;
+        transform: none;
+      }
+      .hud-card.is-scanning .hud-scanline {
+        animation-duration: 0.01ms;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -209,18 +413,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Right Column: Abstract 3D Geometric Composition -->
             <div class="lg:col-span-5">
-              <div class="relative rounded-md bg-surface-container-low border border-outline-variant p-3">
-                <div class="relative overflow-hidden rounded bg-surface-container-lowest border border-outline-variant">
-                  <img src="../ayhubs_purple_orbital_logo_52b4a1.png/screen.png" alt="Ayhubs purple orbital logo" class="w-full aspect-square object-contain bg-surface-container-lowest p-6" onerror="this.onerror=null;this.src='../ayhubs_purple_orbital_logo_52b4a1.png/screen.png';">
-                  <div class="p-4 border-t border-outline-variant bg-surface-container-low flex items-center justify-between gap-4">
-                    <div class="flex flex-col gap-0.5">
-                      <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ayhubs // SYSTEM 01</span>
-                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Software &amp; Security Exploration</span>
+              <div class="hud-card rounded-md" id="ayhubs-hud" data-hud-card>
+                <div class="hud-shell rounded-md border border-outline-variant">
+                  <div class="hud-visual" id="hud-visual">
+                    <canvas class="hud-canvas" id="hud-canvas" aria-hidden="true"></canvas>
+                    <div class="hud-readout" aria-hidden="true">
+                      <span>AYHUBS // SYSTEM 01</span>
+                      <span>● ONLINE</span>
                     </div>
-                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-primary font-label text-label-md">
-                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
-                      <span data-design-text-token="label-md">Evolving</span>
-                    </span>
+                    <img src="../ayhubs_purple_orbital_logo_52b4a1.png/screen.png" alt="Ayhubs purple orbital logo" class="hud-image">
+                    <div class="hud-scanline" aria-hidden="true"></div>
+                  </div>
+                  <div class="hud-console">
+                    <div class="hud-console-head">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-label text-label-md text-on-surface">Ayhubs // SYSTEM 01</span>
+                        <span class="font-body text-body-sm text-on-surface-variant">Software &amp; Security Exploration</span>
+                      </div>
+                      <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-primary font-label text-label-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span>Evolving</span>
+                      </span>
+                    </div>
+                    <p class="hud-status" id="hud-status" aria-live="polite">&gt; SYSTEM_READY // AWAITING_INPUT</p>
+                    <div class="hud-terminal">
+                      <div class="hud-terminal-output" id="hud-terminal-output" role="log" aria-live="polite" aria-label="Terminal output">
+                        <p>Type <span class="text-primary">help</span> to see available commands.</p>
+                      </div>
+                      <form class="hud-terminal-form" id="hud-terminal-form" autocomplete="off">
+                        <label for="hud-terminal-input">ayhubs@sys01:~$</label>
+                        <input class="hud-terminal-input" id="hud-terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="type help and press Enter">
+                      </form>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -723,6 +947,222 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="#contact" class="mobile-nav-link font-body text-title-md text-on-surface-variant hover:text-on-surface">Contact</a>
     </nav>
   </dialog>
+
+  <script>
+    (function () {
+      const card = document.getElementById("ayhubs-hud");
+      const visual = document.getElementById("hud-visual");
+      const canvas = document.getElementById("hud-canvas");
+      const status = document.getElementById("hud-status");
+      const terminal = document.getElementById("hud-terminal-form");
+      const terminalInput = document.getElementById("hud-terminal-input");
+      const terminalOutput = document.getElementById("hud-terminal-output");
+      if (!card || !visual || !canvas || !status || !terminal || !terminalInput || !terminalOutput) return;
+
+      const context = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const particles = Array.from({ length: 28 }, function (_, index) {
+        const angle = (index / 28) * Math.PI * 2;
+        const radius = 0.26 + ((index * 17) % 13) / 100;
+        return { angle: angle, radius: radius, size: 1 + (index % 3) * 0.45 };
+      });
+      let width = 0;
+      let height = 0;
+      let rotation = 0;
+      let boostUntil = 0;
+      let aimX = 0;
+      let aimY = 0;
+      let smoothAimX = 0;
+      let smoothAimY = 0;
+      let hackerTimeout = null;
+      let pulseTimeout = null;
+
+      function resizeCanvas() {
+        const rect = visual.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        if (context) context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        if (reducedMotion) drawHud();
+      }
+
+      function drawHud() {
+        if (!context || !width || !height) return;
+        const centerX = width / 2 + smoothAimX * width * 0.025;
+        const centerY = height / 2 + smoothAimY * height * 0.025;
+        const radius = Math.min(width, height) * 0.37;
+        const color = document.body.classList.contains("hacker-mode") ? "34, 211, 238" : "167, 139, 250";
+        context.clearRect(0, 0, width, height);
+        context.save();
+        context.translate(centerX, centerY);
+        context.rotate(rotation);
+        context.strokeStyle = "rgba(" + color + ", 0.4)";
+        context.lineWidth = 1;
+        [radius, radius * 0.78, radius * 0.58].forEach(function (ringRadius, ringIndex) {
+          context.beginPath();
+          context.setLineDash(ringIndex === 1 ? [2, 7] : [5, 6]);
+          context.arc(0, 0, ringRadius, 0, Math.PI * 2);
+          context.stroke();
+        });
+        context.setLineDash([]);
+
+        const points = particles.map(function (particle, index) {
+          const angle = particle.angle + rotation * (index % 2 ? -0.5 : 0.5);
+          const distance = radius * particle.radius;
+          return {
+            x: Math.cos(angle) * distance,
+            y: Math.sin(angle) * distance,
+            size: particle.size
+          };
+        });
+        points.forEach(function (point, index) {
+          const next = points[(index + 7) % points.length];
+          context.beginPath();
+          context.moveTo(point.x, point.y);
+          context.lineTo(next.x, next.y);
+          context.strokeStyle = "rgba(" + color + ", 0.17)";
+          context.stroke();
+          context.beginPath();
+          context.arc(point.x, point.y, point.size, 0, Math.PI * 2);
+          context.fillStyle = "rgba(" + color + ", 0.8)";
+          context.fill();
+        });
+        context.restore();
+
+        if (!reducedMotion) {
+          const boost = performance.now() < boostUntil ? 3.5 : 1;
+          rotation += 0.0016 * boost;
+          smoothAimX += (aimX - smoothAimX) * 0.06;
+          smoothAimY += (aimY - smoothAimY) * 0.06;
+          window.requestAnimationFrame(drawHud);
+        }
+      }
+
+      resizeCanvas();
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(resizeCanvas).observe(visual);
+      } else {
+        window.addEventListener("resize", resizeCanvas);
+      }
+      if (!reducedMotion && context) window.requestAnimationFrame(drawHud);
+
+      function boostHud(duration) {
+        boostUntil = performance.now() + (duration || 1800);
+        card.classList.remove("is-scanning");
+        void card.offsetWidth;
+        card.classList.add("is-scanning");
+        window.setTimeout(function () { card.classList.remove("is-scanning"); }, 1200);
+      }
+
+      window.addEventListener("mousemove", function (event) {
+        const rect = card.getBoundingClientRect();
+        const localX = (event.clientX - rect.left) / rect.width;
+        const localY = (event.clientY - rect.top) / rect.height;
+        const normalizedX = (event.clientX / window.innerWidth) * 2 - 1;
+        const normalizedY = (event.clientY / window.innerHeight) * 2 - 1;
+        aimX = normalizedX;
+        aimY = normalizedY;
+        card.style.setProperty("--hud-spot-x", Math.max(0, Math.min(1, localX)) * 100 + "%");
+        card.style.setProperty("--hud-spot-y", Math.max(0, Math.min(1, localY)) * 100 + "%");
+        card.style.setProperty("--hud-tilt-x", (-normalizedY * 3.5).toFixed(2) + "deg");
+        card.style.setProperty("--hud-tilt-y", (normalizedX * 4.5).toFixed(2) + "deg");
+      }, { passive: true });
+
+      window.addEventListener("mouseleave", function () {
+        card.style.setProperty("--hud-tilt-x", "0deg");
+        card.style.setProperty("--hud-tilt-y", "0deg");
+      });
+      window.addEventListener("scroll", function () { boostUntil = performance.now() + 1500; }, { passive: true });
+      card.addEventListener("click", function () { boostHud(2200); });
+
+      function setTelemetry(message) {
+        status.textContent = "> " + message;
+        card.classList.remove("is-pulsing");
+        void card.offsetWidth;
+        card.classList.add("is-pulsing");
+        window.clearTimeout(pulseTimeout);
+        pulseTimeout = window.setTimeout(function () { card.classList.remove("is-pulsing"); }, 650);
+      }
+
+      const telemetryLabels = {
+        projects: "TARGETING: PROJECTS_ARCHIVE...",
+        skills: "SEC_PROTOCOLS: ACTIVE",
+        experience: "LOADING: EXPERIENCE_LOG...",
+        contact: "CHANNEL: CONTACT_LINK_ESTABLISHED..."
+      };
+      document.addEventListener("pointerover", function (event) {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        const target = link.getAttribute("href").slice(1).toLowerCase();
+        if (telemetryLabels[target]) {
+          setTelemetry(telemetryLabels[target]);
+          boostHud(900);
+        }
+      });
+      document.addEventListener("focusin", function (event) {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        const target = link.getAttribute("href").slice(1).toLowerCase();
+        if (telemetryLabels[target]) setTelemetry(telemetryLabels[target]);
+      });
+
+      function writeOutput(message) {
+        const line = document.createElement("p");
+        line.textContent = message;
+        terminalOutput.appendChild(line);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      function toggleHackerMode() {
+        const enabled = !document.body.classList.contains("hacker-mode");
+        document.body.classList.toggle("hacker-mode", enabled);
+        window.clearTimeout(hackerTimeout);
+        if (enabled) {
+          hackerTimeout = window.setTimeout(function () {
+            document.body.classList.remove("hacker-mode");
+            setTelemetry("PURPLE_PROTOCOLS_RESTORED");
+          }, 10000);
+        }
+        return enabled;
+      }
+
+      terminal.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const command = terminalInput.value.trim().toLowerCase();
+        terminalInput.value = "";
+        if (!command) return;
+        writeOutput("ayhubs@sys01:~$ " + command);
+
+        if (command === "clear") {
+          terminalOutput.replaceChildren();
+          writeOutput("Terminal cleared.");
+          return;
+        }
+        if (command === "help") {
+          writeOutput("COMMANDS: help, whoami, scan, matrix, cyber, projects, clear");
+        } else if (command === "whoami") {
+          writeOutput("Ayyub Animashaun // developer exploring software, cybersecurity, and practical security research.");
+        } else if (command === "scan") {
+          boostHud(2600);
+          setTelemetry("SCAN_COMPLETE // SIMULATED_READOUT");
+          writeOutput("SIMULATED HUD SCAN: CORE 98% | SIGNAL STABLE | THREATS 0 | UPTIME 99.9%");
+        } else if (command === "matrix" || command === "cyber") {
+          writeOutput(toggleHackerMode()
+            ? "NEON MODE ENABLED // AUTOMATIC RESET IN 10 SECONDS"
+            : "NEON MODE DISABLED // PURPLE PALETTE RESTORED");
+          boostHud(1800);
+        } else if (command === "projects") {
+          writeOutput("Opening the projects archive...");
+          const projects = document.getElementById("projects");
+          if (projects) projects.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        } else {
+          writeOutput("Unknown command. Type help to see available commands.");
+        }
+      });
+    })();
+  </script>
 
   <script data-stitch-original-script="8bfd4c3593db8aa5===../../images/project_sentinel_net.jpg|||8471e648b667492f===../../images/project_vault_notes.jpg|||efc2d3b8aa90e753===../../images/project_pulse_board.jpg|||330b9b3b624b8be0===../../images/project_cipher_lab.jpg">
     (function () {
