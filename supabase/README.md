@@ -47,4 +47,10 @@ Run the workspace from a local web server (not by opening the HTML files as `fil
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/bossman/code.html`. Add the first administrator account to `admin_users` before using the dashboard. Contact messages, Storage uploads, and management of skills, experience, profile, and site settings are not connected yet.
+Then open `http://localhost:8000/bossman/code.html`. Add the first administrator account to `admin_users` before using the dashboard.
+
+The homepage and About page contact forms insert messages into `contact_messages`. Public visitors can submit messages but cannot read them; only authenticated portfolio admins can view, mark read, or archive them. Each message gets a server-generated `created_at` timestamp. Reply opens a prefilled `mailto:` draft in the admin's email app; it does not send email directly from the website.
+
+Published projects with a Live Demo URL show a sandboxed website preview when opened. The cover image is used when there is no demo URL; some sites block embedding, in which case visitors can use the Live Demo link instead.
+
+Storage uploads and management of skills, experience, profile, and site settings are not connected yet.

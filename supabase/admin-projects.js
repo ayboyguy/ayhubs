@@ -38,6 +38,18 @@
     return button;
   }
 
+  function renderTableMessage(message) {
+    const row = document.createElement("tr");
+    const cell = makeCell(
+      "td",
+      "px-5 py-8 text-center font-body text-body-sm text-on-surface-variant",
+      message
+    );
+    cell.colSpan = 7;
+    row.appendChild(cell);
+    table.replaceChildren(row);
+  }
+
   function updateStats() {
     const all = Array.from(projects.values());
     const values = {
@@ -57,6 +69,12 @@
       return a.display_order - b.display_order || a.title.localeCompare(b.title);
     });
     table.replaceChildren();
+
+    if (!ordered.length) {
+      renderTableMessage("No projects yet. Add your first project using the button above.");
+      updateStats();
+      return;
+    }
 
     ordered.forEach(function (project, index) {
       const row = document.createElement("tr");
@@ -273,6 +291,7 @@
       .order("created_at", { ascending: false });
 
     if (error) {
+      renderTableMessage("Projects could not be loaded. See the error notification above.");
       showMessage("Could not load projects: " + error.message, true);
       return;
     }

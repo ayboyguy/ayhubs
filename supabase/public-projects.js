@@ -2,6 +2,9 @@
   const client = window.ayhubsSupabase;
   const projectMap = new Map();
   const projectGrid = document.getElementById("projects-grid");
+  const featuredSection = document.getElementById("featured-projects-section");
+  const featuredGrid = document.getElementById("featured-projects-grid");
+  const featuredTemplate = featuredGrid && featuredGrid.querySelector(".project-trigger");
 
   function toProject(row) {
     return {
@@ -29,6 +32,17 @@
   function setText(root, selector, text) {
     const element = root.querySelector(selector);
     if (element) element.textContent = text || "";
+  }
+
+  function safeHttpUrl(value) {
+    if (!value) return "";
+    try {
+      const url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+    } catch (error) {
+      console.error("Ignoring invalid project URL:", error);
+      return "";
+    }
   }
 
   function updateCard(card, project) {
@@ -90,6 +104,22 @@
     data.forEach(function (project) {
       projectGrid.appendChild(createCard(template, project));
     });
+    projectGrid.classList.remove("hidden");
+  }
+
+  function renderFeaturedProjects(data) {
+    if (!featuredGrid || !featuredTemplate) return;
+    const featured = data.filter(function (project) { return project.isFeatured; }).slice(0, 2);
+    featuredGrid.replaceChildren();
+    if (!featured.length) {
+      if (featuredSection) featuredSection.classList.add("hidden");
+      return;
+    }
+
+    featured.forEach(function (project) {
+      featuredGrid.appendChild(createCard(featuredTemplate, project));
+    });
+    if (featuredSection) featuredSection.classList.remove("hidden");
   }
 
   function renderHomepageProjects(data) {
@@ -101,6 +131,7 @@
     const featuredCount = section.querySelector(".tabular-nums");
     if (!data.length) {
       container.replaceChildren();
+      container.classList.remove("hidden");
       if (featuredCount) featuredCount.textContent = "0 FEATURED BUILDS";
       const empty = document.createElement("p");
       empty.className = "font-body text-body-md text-on-surface-variant";
@@ -115,6 +146,7 @@
     selected.forEach(function (project) {
       container.appendChild(createCard(template, project));
     });
+    container.classList.remove("hidden");
   }
 
   function updateProjectCounters(projects) {
@@ -142,11 +174,34 @@
     setText(modal, "#modal-project-process", project.process);
     setText(modal, "#modal-project-challenges", project.challenges);
 
-    const image = modal.querySelector("#modal-project-image");
-    if (image) {
-      if (project.image) image.src = project.image;
-      else image.removeAttribute("src");
-      image.alt = project.title + " preview";
+    const previewFrame = modal.querySelector("#modal-project-preview");
+    const previewImage = modal.querySelector("#modal-project-image");
+    const previewEmpty = modal.querySelector("#modal-project-preview-empty");
+    const previewAddress = modal.querySelector("#modal-project-preview-address");
+    const demoUrl = safeHttpUrl(project.demo);
+    if (previewFrame) {
+      previewFrame.removeAttribute("src");
+      previewFrame.classList.add("hidden");
+      if (demoUrl) {
+        previewFrame.title = project.title + " live website preview";
+        previewFrame.src = demoUrl;
+        previewFrame.classList.remove("hidden");
+      }
+    }
+    if (previewImage) {
+      previewImage.removeAttribute("src");
+      previewImage.classList.add("hidden");
+      previewImage.alt = project.title + " cover preview";
+      if (!demoUrl && project.image) {
+        previewImage.src = project.image;
+        previewImage.classList.remove("hidden");
+      }
+    }
+    if (previewEmpty) previewEmpty.classList.toggle("hidden", Boolean(demoUrl || project.image));
+    if (previewAddress) {
+      previewAddress.textContent = demoUrl
+        ? new URL(demoUrl).host
+        : (project.image ? "Cover image preview" : "Project preview unavailable");
     }
 
     const featureList = modal.querySelector("#modal-project-features");
@@ -170,11 +225,12 @@
       });
     }
 
-    [["#modal-project-github", project.github], ["#modal-project-demo", project.demo]].forEach(function (entry) {
+    [["#modal-project-github", project.github], ["#modal-project-demo", demoUrl]].forEach(function (entry) {
       const link = modal.querySelector(entry[0]);
       if (!link) return;
-      if (entry[1]) {
-        link.href = entry[1];
+      const url = safeHttpUrl(entry[1]);
+      if (url) {
+        link.href = url;
         link.classList.remove("hidden");
       } else {
         link.removeAttribute("href");
@@ -186,14 +242,35 @@
   }
 
   function showLoadError(error) {
-    console.error("Could not load portfolio projects:", error.message);
-    const anchor = projectGrid || document.getElementById("projects");
-    if (!anchor) return;
+    console.error("Could not load portfolio projects:", error && error.message ? error.message : error);
     const message = document.createElement("p");
     message.className = "font-body text-body-sm text-error mb-gutter-md";
     message.setAttribute("role", "status");
     message.textContent = "Portfolio projects could not be loaded. Please try again later.";
-    anchor.parentElement.insertBefore(message, anchor);
+
+    if (projectGrid) {
+      projectGrid.replaceChildren();
+      projectGrid.classList.add("hidden");
+      if (featuredGrid) featuredGrid.replaceChildren();
+      if (featuredSection) featuredSection.classList.add("hidden");
+      const emptyState = document.getElementById("projects-empty");
+      const emptyHeading = emptyState && emptyState.querySelector("h3");
+      const emptyCopy = emptyState && emptyState.querySelector("p");
+      const clearButton = document.getElementById("clear-filters-btn");
+      if (emptyHeading) emptyHeading.textContent = "Projects unavailable";
+      if (emptyCopy) emptyCopy.textContent = message.textContent;
+      if (clearButton) clearButton.classList.add("hidden");
+      if (emptyState) emptyState.classList.remove("hidden");
+      return;
+    }
+
+    const section = document.getElementById("projects");
+    const template = section && section.querySelector(".project-trigger");
+    const container = template && template.parentElement;
+    if (container) {
+      container.replaceChildren(message);
+      container.classList.remove("hidden");
+    }
   }
 
   async function loadProjects() {
@@ -214,14 +291,20 @@
     updateProjectCounters(projects);
 
     if (projectGrid) {
+      renderFeaturedProjects(projects);
       if (projects.length) {
         renderProjectGrid(projects);
+        const emptyState = document.getElementById("projects-empty");
+        if (emptyState) emptyState.classList.add("hidden");
       } else {
         projectGrid.replaceChildren();
+        projectGrid.classList.add("hidden");
         const emptyHeading = document.querySelector("#projects-empty h3");
         const emptyCopy = document.querySelector("#projects-empty p");
         if (emptyHeading) emptyHeading.textContent = "No published projects yet";
         if (emptyCopy) emptyCopy.textContent = "Projects will appear here when they are published.";
+        const emptyState = document.getElementById("projects-empty");
+        if (emptyState) emptyState.classList.remove("hidden");
         const clearButton = document.getElementById("clear-filters-btn");
         if (clearButton) clearButton.classList.add("hidden");
       }
@@ -243,6 +326,14 @@
     const project = projectMap.get(card.dataset.projectId);
     if (project) renderProjectDetails(project);
   });
+
+  const projectModal = document.getElementById("project-detail-modal");
+  if (projectModal) {
+    projectModal.addEventListener("close", function () {
+      const previewFrame = projectModal.querySelector("#modal-project-preview");
+      if (previewFrame) previewFrame.removeAttribute("src");
+    });
+  }
 
   loadProjects().catch(showLoadError);
 })();

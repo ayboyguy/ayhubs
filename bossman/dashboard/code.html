@@ -173,8 +173,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
               <span data-design-text-token="label-lg">Messages</span>
             </span>
-            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">
-              <span data-design-text-token="label-md">2</span>
+            <span id="admin-message-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="hidden inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums" aria-label="Unread messages">
+              0
             </span>
           </button>
           <button type="button" data-tab="settings" class="admin-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-label-lg text-left transition-colors">
@@ -242,23 +242,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-gutter-md">
             <article class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
               <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">TOTAL PROJECTS</span>
-              <span id="stat-total" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6</span>
+              <span id="stat-total" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">...</span>
             </article>
             <article class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
               <span class="font-label text-label-md text-success" data-design-text-token="label-md">PUBLISHED</span>
-              <span id="stat-published" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">5</span>
+              <span id="stat-published" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">...</span>
             </article>
             <article class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
               <span class="font-label text-label-md text-warning" data-design-text-token="label-md">DRAFTS</span>
-              <span id="stat-drafts" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1</span>
+              <span id="stat-drafts" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">...</span>
             </article>
             <article class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
               <span class="font-label text-label-md text-primary" data-design-text-token="label-md">ONGOING</span>
-              <span id="stat-ongoing" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">2</span>
+              <span id="stat-ongoing" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">...</span>
             </article>
             <article class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2">
               <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">CONTACT MESSAGES</span>
-              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4</span>
+              <span id="stat-messages" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">...</span>
             </article>
           </div>
 
@@ -269,28 +269,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Recent Activity</h2>
                 <button type="button" data-jump-tab="projects" class="font-label text-label-md text-primary hover:text-brand-violet">Manage Projects →</button>
               </header>
-              <div class="divide-y divide-outline-variant">
-                <div class="px-6 py-4 flex items-center justify-between gap-4">
-                  <div class="flex flex-col gap-0.5">
-                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Updated Sentinel Packet Probe status to In Progress</span>
-                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">PROJECTS • TODAY</span>
-                  </div>
-                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-warning font-label text-label-md shrink-0">Updated</span>
-                </div>
-                <div class="px-6 py-4 flex items-center justify-between gap-4">
-                  <div class="flex flex-col gap-0.5">
-                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">New contact message from collaboration inquiry</span>
-                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">MESSAGES • YESTERDAY</span>
-                  </div>
-                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-primary font-label text-label-md shrink-0">Unread</span>
-                </div>
-                <div class="px-6 py-4 flex items-center justify-between gap-4">
-                  <div class="flex flex-col gap-0.5">
-                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Published VaultNotes Workspace to public showcase</span>
-                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">PROJECTS • 3 DAYS AGO</span>
-                  </div>
-                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-success font-label text-label-md shrink-0">Published</span>
-                </div>
+              <div class="px-6 py-8 text-center">
+                <p class="font-body text-body-md text-on-surface-variant">No activity to show. The activity feed isn’t connected yet.</p>
               </div>
             </div>
 
@@ -306,7 +286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">terminal</span>
                 </button>
                 <button type="button" data-jump-tab="messages" class="w-full px-4 py-3 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-label-lg text-left flex items-center justify-between hover:border-brand-violet">
-                  <span data-design-text-token="label-lg">Review Unread Messages</span>
+                  <span data-design-text-token="label-lg">Open Messages Inbox</span>
                   <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">mark_email_unread</span>
                 </button>
               </div>
@@ -344,79 +324,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody id="admin-projects-tbody" class="divide-y divide-outline-variant">
-                <!-- Row 1 -->
-                <tr class="hover:bg-surface-container transition-colors">
-                  <td class="px-5 py-4 font-label text-label-md text-on-surface-variant tabular-nums">01</td>
-                  <td class="px-5 py-4">
-                    <div class="flex flex-col">
-                      <span class="font-body text-title-md text-on-surface">Sentinel Packet Probe</span>
-                      <span class="font-label text-label-md text-on-surface-variant">/sentinel-probe</span>
-                    </div>
-                  </td>
-                  <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant">Cybersecurity</td>
-                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-warning font-label text-label-md">In Progress</span></td>
-                  <td class="px-5 py-4">
-                    <button type="button" class="pub-toggle px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-success font-label text-label-md">Published</button>
-                  </td>
-                  <td class="px-5 py-4">
-                    <button type="button" class="feat-toggle font-label text-label-md text-primary">★ Featured</button>
-                  </td>
-                  <td class="px-5 py-4 text-right">
-                    <div class="inline-flex items-center gap-2">
-                      <button type="button" class="edit-proj-btn px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:border-brand-violet" data-title="Sentinel Packet Probe" data-slug="sentinel-probe" data-cat="Cybersecurity" data-status="In Progress">Edit</button>
-                      <button type="button" class="delete-proj-btn px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-error font-label text-label-md hover:border-error" data-title="Sentinel Packet Probe">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 2 -->
-                <tr class="hover:bg-surface-container transition-colors">
-                  <td class="px-5 py-4 font-label text-label-md text-on-surface-variant tabular-nums">02</td>
-                  <td class="px-5 py-4">
-                    <div class="flex flex-col">
-                      <span class="font-body text-title-md text-on-surface">VaultNotes Workspace</span>
-                      <span class="font-label text-label-md text-on-surface-variant">/vault-notes</span>
-                    </div>
-                  </td>
-                  <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant">Web Applications</td>
-                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-success font-label text-label-md">Completed</span></td>
-                  <td class="px-5 py-4">
-                    <button type="button" class="pub-toggle px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-success font-label text-label-md">Published</button>
-                  </td>
-                  <td class="px-5 py-4">
-                    <button type="button" class="feat-toggle font-label text-label-md text-primary">★ Featured</button>
-                  </td>
-                  <td class="px-5 py-4 text-right">
-                    <div class="inline-flex items-center gap-2">
-                      <button type="button" class="edit-proj-btn px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:border-brand-violet" data-title="VaultNotes Workspace" data-slug="vault-notes" data-cat="Web Applications" data-status="Completed">Edit</button>
-                      <button type="button" class="delete-proj-btn px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-error font-label text-label-md hover:border-error" data-title="VaultNotes Workspace">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-
-                <!-- Row 3 (Draft example) -->
-                <tr class="hover:bg-surface-container transition-colors">
-                  <td class="px-5 py-4 font-label text-label-md text-on-surface-variant tabular-nums">03</td>
-                  <td class="px-5 py-4">
-                    <div class="flex flex-col">
-                      <span class="font-body text-title-md text-on-surface">AuthShield Lab Notes</span>
-                      <span class="font-label text-label-md text-on-surface-variant">/authshield-lab</span>
-                    </div>
-                  </td>
-                  <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant">Experiments</td>
-                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-primary font-label text-label-md">Experimental</span></td>
-                  <td class="px-5 py-4">
-                    <button type="button" class="pub-toggle px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Draft</button>
-                  </td>
-                  <td class="px-5 py-4">
-                    <button type="button" class="feat-toggle font-label text-label-md text-on-surface-variant">☆ Standard</button>
-                  </td>
-                  <td class="px-5 py-4 text-right">
-                    <div class="inline-flex items-center gap-2">
-                      <button type="button" class="edit-proj-btn px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:border-brand-violet" data-title="AuthShield Lab Notes" data-slug="authshield-lab" data-cat="Experiments" data-status="Experimental">Edit</button>
-                      <button type="button" class="delete-proj-btn px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-error font-label text-label-md hover:border-error" data-title="AuthShield Lab Notes">Delete</button>
-                    </div>
-                  </td>
+                <tr>
+                  <td colspan="7" class="px-5 py-8 text-center font-body text-body-sm text-on-surface-variant">Loading projects...</td>
                 </tr>
               </tbody>
             </table>
@@ -516,12 +425,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1.5">
                 <label for="pf-demo" class="font-body text-label-lg text-on-surface">Live Demo URL (optional)</label>
                 <input id="pf-demo" type="url" placeholder="https://..." class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
+                <span class="font-label text-label-md text-on-surface-variant">Shown as an interactive preview inside the project details when the site allows embedding.</span>
               </div>
 
               <div class="md:col-span-3 flex flex-col gap-1.5">
-                <label for="pf-cover-image" class="font-body text-label-lg text-on-surface">Cover Image URL (optional)</label>
+                <label for="pf-cover-image" class="font-body text-label-lg text-on-surface">Cover / Preview Image URL (optional)</label>
                 <input id="pf-cover-image" type="url" placeholder="https://example.com/project-cover.jpg" class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
-                <span class="font-label text-label-md text-on-surface-variant">Image uploads are not connected yet. Use a publicly accessible image URL.</span>
+                <span class="font-label text-label-md text-on-surface-variant">Shown on project cards and used as a fallback preview. Use a publicly accessible image URL.</span>
               </div>
             </fieldset>
 
@@ -626,31 +536,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section id="tab-messages" class="admin-tab-panel hidden flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-1">
             <h2 class="font-headline text-headline-md text-on-surface">Contact Messages</h2>
-            <p class="font-body text-body-sm text-on-surface-variant">Incoming inquiries submitted through the public Contact page.</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Messages submitted through the public contact form. Reply opens your email app with a draft.</p>
           </div>
+          <label class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+            <input id="show-archived-messages" type="checkbox" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-primary">
+            Show archived messages
+          </label>
           <div class="rounded-md bg-surface-container-low border border-outline-variant overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-outline-variant bg-surface-container">
                   <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">SENDER</th>
-                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">SUBJECT</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">MESSAGE</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">RECEIVED</th>
                   <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">STATUS</th>
                   <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant text-right">ACTION</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-outline-variant">
-                <tr>
-                  <td class="px-5 py-4 font-body text-body-sm text-on-surface">Tolu Adeyemi</td>
-                  <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant">Collaboration on open-source security CLI</td>
-                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-md">Unread</span></td>
-                  <td class="px-5 py-4 text-right"><button type="button" class="toast-trigger font-label text-label-md text-primary" data-toast="Marked message as read.">Mark Read</button></td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-body text-body-sm text-on-surface">Samir Patel</td>
-                  <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant">Hackathon team invite — security track</td>
-                  <td class="px-5 py-4"><span class="px-2.5 py-1 rounded-full bg-surface-container-high text-success font-label text-label-md">Read</span></td>
-                  <td class="px-5 py-4 text-right"><button type="button" class="toast-trigger font-label text-label-md text-on-surface-variant" data-toast="Archived message.">Archive</button></td>
-                </tr>
+              <tbody id="admin-messages-list" class="divide-y divide-outline-variant">
+                <tr><td colspan="5" class="px-5 py-8 text-center font-body text-body-sm text-on-surface-variant">Loading messages...</td></tr>
               </tbody>
             </table>
           </div>
@@ -822,5 +726,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="../../supabase/client.js"></script>
   <script src="../../supabase/admin-auth.js"></script>
   <script src="../../supabase/admin-projects.js"></script>
+  <script src="../../supabase/admin-messages.js"></script>
 
 </body></html>
