@@ -191,7 +191,7 @@
 
   function renderFeaturedProjects(data) {
     if (!featuredGrid || !featuredTemplate) return;
-    const featured = data.filter(function (project) { return project.isFeatured; }).slice(0, 2);
+    const featured = data.filter(function (project) { return project.isFeatured; });
     featuredGrid.replaceChildren();
     if (!featured.length) {
       if (featuredSection) featuredSection.classList.add("hidden");
@@ -214,18 +214,16 @@
     if (!data.length) {
       container.replaceChildren();
       container.classList.remove("hidden");
-      if (featuredCount) featuredCount.textContent = "0 FEATURED BUILDS";
+      if (featuredCount) featuredCount.textContent = "0 PUBLISHED BUILDS";
       const empty = document.createElement("p");
       empty.className = "font-body text-body-md text-on-surface-variant";
       empty.textContent = "No projects have been published yet.";
       container.appendChild(empty);
       return;
     }
-    const featured = data.filter(function (project) { return project.isFeatured; });
-    const selected = (featured.length ? featured : data).slice(0, 2);
-    if (featuredCount) featuredCount.textContent = selected.length + " FEATURED BUILDS";
+    if (featuredCount) featuredCount.textContent = data.length + " PUBLISHED BUILDS";
     container.replaceChildren();
-    selected.forEach(function (project) {
+    data.forEach(function (project) {
       container.appendChild(createCard(template, project));
     });
     container.classList.remove("hidden");
