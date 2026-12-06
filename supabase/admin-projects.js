@@ -180,7 +180,10 @@
     if (!value) return null;
     let url;
     try {
-      url = new URL(value);
+      const normalizedValue = /^[a-z][a-z\d+.-]*:\/\//i.test(value)
+        ? value
+        : "https://" + value;
+      url = new URL(normalizedValue);
     } catch (error) {
       throw new Error(label + " must be a valid http or https URL.");
     }
@@ -218,6 +221,14 @@
     } catch (error) {
       showMessage(error.message, true);
       return;
+    }
+
+    if (!demoUrl && coverImageUrl) {
+      const coverPath = new URL(coverImageUrl).pathname;
+      if (!/\.(?:avif|bmp|gif|jpe?g|png|svg|webp)$/i.test(coverPath)) {
+        demoUrl = coverImageUrl;
+        coverImageUrl = null;
+      }
     }
 
     const currentProject = editingId ? projects.get(editingId) : null;

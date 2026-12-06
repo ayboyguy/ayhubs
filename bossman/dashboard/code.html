@@ -420,18 +420,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex flex-col gap-1.5">
                 <label for="pf-github" class="font-body text-label-lg text-on-surface">GitHub URL (optional)</label>
-                <input id="pf-github" type="url" placeholder="https://github.com/..." class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
+                <input id="pf-github" type="text" inputmode="url" placeholder="github.com/..." class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
               </div>
               <div class="flex flex-col gap-1.5">
                 <label for="pf-demo" class="font-body text-label-lg text-on-surface">Live Demo URL (optional)</label>
-                <input id="pf-demo" type="url" placeholder="https://..." class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
-                <span class="font-label text-label-md text-on-surface-variant">Shown as an interactive preview inside the project details when the site allows embedding.</span>
+                <input id="pf-demo" type="text" inputmode="url" placeholder="your-project.vercel.app" class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
+                <span class="font-label text-label-md text-on-surface-variant">Shown as the live website preview on project cards and in project details. Clicking the preview opens this site.</span>
               </div>
 
               <div class="md:col-span-3 flex flex-col gap-1.5">
-                <label for="pf-cover-image" class="font-body text-label-lg text-on-surface">Cover / Preview Image URL (optional)</label>
-                <input id="pf-cover-image" type="url" placeholder="https://example.com/project-cover.jpg" class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
-                <span class="font-label text-label-md text-on-surface-variant">Shown on project cards and used as a fallback preview. Use a publicly accessible image URL.</span>
+                <label for="pf-cover-image" class="font-body text-label-lg text-on-surface">Website URL or Cover Image URL (optional)</label>
+                <input id="pf-cover-image" type="text" inputmode="url" placeholder="your-project.vercel.app or an image URL" class="px-4 py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-brand-violet focus:ring-0 focus:outline-none">
+                <span class="font-label text-label-md text-on-surface-variant">A website URL here is automatically used for the live page preview. Image file URLs are used as cover images or fallbacks.</span>
               </div>
             </fieldset>
 
